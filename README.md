@@ -1,4 +1,8 @@
-# fleet-00
+<h1>
+  <img src="assets/invaders-purple-01.gif" width="40" alt="Invader" style="vertical-align: -10px;">
+  fleet-00
+  
+</h1>
 
 > `fleet-00` is my first ever arcade game with python. It is my version of the game "**Space Invaders**" by **Tomohiro Nishikado** from *1978*. It is a learning project. Below, I will document the development and learning process.
 
