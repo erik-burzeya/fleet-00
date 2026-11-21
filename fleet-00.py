@@ -64,6 +64,9 @@ mainloop()
 
 
 
+# Interessante Farben: 
+# - #fcfaf2
+# -
 
 
  
