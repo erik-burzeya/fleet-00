@@ -6,6 +6,7 @@
 
 # ---- ---- ---- ---- #
 
+
 # Tkinter
     # "import tkinter as tk" ist spezifischer, weil direkt die Klasse tk abgerufen wird, 
     # bedeutet aber mehr Schreibarbeit. Dies ist in größeren Projekten nützlich.
@@ -19,13 +20,44 @@ root.geometry("448x480")
 
 # CANVAS
 
-canvas = Canvas(root, width=224, height=240)
+canvas = Canvas(root, width=448, height=480, bg="black")
 canvas.pack() # Sichtbarmachung der Zeichenfläche
+
+# DIF-VERKLEINERN
+
+from tkinter import TclError
+
+# GIF laden und alle Frames verkleinert speichern
+frames = []
+i = 0
+
+while True:
+    try:
+        frame = PhotoImage(file="assets/starship-v1-01.gif", format=f"gif -index {i}")
+        frames.append(frame.subsample(6, 6))
+        i += 1
+    except TclError:
+        break
+
+# Erstes Frame auf dem Canvas platzieren
+spaceship = canvas.create_image(224, 410, image=frames[0])
+
+# Animation
+current_frame = 0
+
+def animate():
+    global current_frame
+    current_frame = (current_frame + 1) % len(frames)
+    canvas.itemconfig(spaceship, image=frames[current_frame])
+    root.after(100, animate)
+animate()
 
 # OBJEKT - GIF-Verknüpfung
 
 spaceship_img = PhotoImage(file="assets/starship-v1-01.gif") # Laden des Gif
-spaceship = canvas.create_image(112, 210, image=spaceship_img) # Erstellen eines Bildobjektes
+spaceship_img = spaceship_img.subsample(6, 6)  # halbiert das Bild
+
+
 
 mainloop()
 
