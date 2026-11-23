@@ -19,44 +19,83 @@ root = Tk() # root ist der Variablenname für das Fenster Tk()
 root.title("Space Invaders")
 root.geometry("448x480")
 
+
+# ---- ---- ---- ---- #
+
+
 # CANVAS
 canvas = Canvas(root, width=448, height=480, bg="black")
 canvas.pack() # Sichtbarmachung der Zeichenfläche
 
-# DIF-VERKLEINERN
+# ---- ---- ---- ---- #
+
 from tkinter import TclError
 
+
+# ---- ---- ---- ---- #
+
+
+# Spaceship Frames
 # GIF laden und alle Frames verkleinert speichern
-frames = []
+spaceship_frames = []
 i = 0
 
 while True:
     try:
         frame = PhotoImage(file="assets/starship-v1-01.gif", format=f"gif -index {i}")
-        frames.append(frame.subsample(6, 6))
+        spaceship_frames.append(frame.subsample(6, 6))
         i += 1
     except TclError:
         break
 
-# Erstes Frame auf dem Canvas platzieren
-spaceship = canvas.create_image(224, 410, image=frames[0])
+spaceship = canvas.create_image(224, 410, image=spaceship_frames[0]) 
 
-# Animation
-current_frame = 0
+# Animation Spaceship
+# GIF animieren
+current_frame_s = 0
 
-def animate():
-    global current_frame
-    current_frame = (current_frame + 1) % len(frames)
-    canvas.itemconfig(spaceship, image=frames[current_frame])
-    root.after(100, animate)
-animate()
-
-# OBJEKT - GIF-Verknüpfung
-spaceship_img = PhotoImage(file="assets/starship-v1-01.gif") # Laden des Gif
-spaceship_img = spaceship_img.subsample(6, 6)  # halbiert das Bild
+def animate_s():
+    global current_frame_s
+    current_frame_s = (current_frame_s + 1) % len(spaceship_frames)
+    canvas.itemconfig(spaceship, image=spaceship_frames[current_frame_s])
+    root.after(100, animate_s)
+animate_s()
 
 
+# ---- ---- ---- ---- #
 
+
+# Invador Frames
+# GIF laden und alle Frames verkleinert speichern
+invador_frames = []
+i = 0
+
+while True:
+    try:
+        frame = PhotoImage(file="assets/invaders-purple-01.gif", format=f"gif -index {i}")
+        invador_frames.append(frame.subsample(8, 8))
+        i += 1
+    except TclError as e:
+        print(e)
+        break
+
+invador = canvas.create_image(224, 110, image=invador_frames[0]) 
+
+# Animation Invador
+# GIF animieren
+current_frame_a = 0
+
+def animate_i():
+    global current_frame_a
+    current_frame_a = (current_frame_a + 1) % len(invador_frames)
+    canvas.itemconfig(invador, image=invador_frames[current_frame_a])
+    root.after(100, animate_i)
+animate_i()
+
+invaders = []
+
+
+# ---- ---- ---- ---- #
 
 
 # BEWEGUNG DES RAUMSCHIFFES
@@ -70,6 +109,23 @@ canvas.bind("<a>", move_left)
 canvas.bind("<d>", move_right)
 
 canvas.focus_set()
+
+
+# ---- ---- ---- ---- #
+
+
+mainloop()
+
+
+# ---- ---- ---- ---- #
+
+
+# Kommentare
+
+'''
+invader_img = PhotoImage(file="assets/invaders-purple-01.gif")
+invader_img = invader_img.subsample(6, 6)
+'''
 
 ''' Dokumentation -- Hinweise
 move(tagOrId, xAmount, yAmount, /)
@@ -88,7 +144,7 @@ Delete each of the items given by the tagOrIds arguments.
 
 '''
 
-mainloop()
+
 
 
 
