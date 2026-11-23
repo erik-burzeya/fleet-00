@@ -26,8 +26,7 @@ The three objects "starship", "invador" and "laser" recieve individual designs (
 
 <img src="assets/invaders-purple-01.gif" width="40" alt="Invader" style="vertical-align: -10px;"> (Pixie)
 
-<img src="assets/starship-v1-01.gif" width="40" alt="Invader" style="vertical-align: -10px;">
-(Styrri)
+<img src="assets/starship-v1-01.gif" width="40" alt="Invader" style="vertical-align: -10px;"> (Styrri)
 
 <br>
 
