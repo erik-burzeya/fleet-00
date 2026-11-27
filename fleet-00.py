@@ -27,7 +27,9 @@ root.geometry("448x480")
 canvas = Canvas(root, width=448, height=480, bg="black")
 canvas.pack() # Sichtbarmachung der Zeichenfläche
 
+
 # ---- ---- ---- ---- #
+
 
 from tkinter import TclError
 
@@ -39,7 +41,6 @@ from tkinter import TclError
 # GIF laden und alle Frames verkleinert speichern
 spaceship_frames = []
 i = 0
-
 while True:
     try:
         frame = PhotoImage(file="assets/starship-v1-01.gif", format=f"gif -index {i}")
@@ -47,13 +48,11 @@ while True:
         i += 1
     except TclError:
         break
-
 spaceship = canvas.create_image(224, 410, image=spaceship_frames[0]) 
 
 # Animation Spaceship
 # GIF animieren
 current_frame_s = 0
-
 def animate_s():
     global current_frame_s
     current_frame_s = (current_frame_s + 1) % len(spaceship_frames)
@@ -69,7 +68,6 @@ animate_s()
 # GIF laden und alle Frames verkleinert speichern
 invador_frames = []
 i = 0
-
 while True:
     try:
         frame = PhotoImage(file="assets/invaders-purple-01.gif", format=f"gif -index {i}")
@@ -78,37 +76,112 @@ while True:
     except TclError as e:
         print(e)
         break
-
 invador = canvas.create_image(224, 110, image=invador_frames[0]) 
 
 # Animation Invador
 # GIF animieren
 current_frame_a = 0
-
 def animate_i():
     global current_frame_a
     current_frame_a = (current_frame_a + 1) % len(invador_frames)
     canvas.itemconfig(invador, image=invador_frames[current_frame_a])
     root.after(100, animate_i)
 animate_i()
-
 invaders = []
 
 
 # ---- ---- ---- ---- #
 
 
-# BEWEGUNG DES RAUMSCHIFFES
-def move_left(event):
-    canvas.move(spaceship, -5,0)
+# Laser Frames (pink)
+laser_frames = []
+i = 0
 
-def move_right(event):
-    canvas.move(spaceship, 5,0)
+while True:
+    try:
+        frame = PhotoImage(file="assets/laser-pink-01.gif", format=f"gif -index {i}")
+        laser_frames.append(frame.subsample(26, 26))
+        i += 1
+    except TclError:
+        break
 
-canvas.bind("<a>", move_left)
-canvas.bind("<d>", move_right)
+# Animation Laser
+# GIF animieren
+current_frame_l = 0
+# laser = canvas.create_image(224, 410, image=laser_frames[0])
+
+def animate_l():
+    global current_frame_l
+    current_frame_l = (current_frame_l + 1) % len(laser_frames)
+    # canvas.itemconfig(laser, image=laser_frames[current_frame_l])
+    root.after(100, animate_l)
+
+animate_l()
+
+
+# Artillerie des Raumschiffes
+
+laser_shots = []
+keys_pressed = set()
+
+def key_press(event):
+    keys_pressed.add(event.keysym.lower()) # Fügt ein Element der Menge keys_pressed hinzu
+
+def key_release(event):
+    keys_pressed.discard(event.keysym.lower()) # Entfernt ein Element aus der Menge keys_pressed = set()
+
+root.bind("<KeyPress>", key_press) # Erkennt eine "Ereignisbindung"
+root.bind("<KeyRelease>", key_release) # Erkennt eine "Ereignisbindung", aber für das Loslassen einer Taste
 
 canvas.focus_set()
+
+# BEWEGUNG
+# BEWEGUNG DES RAUMSCHIFFES
+def movement():
+    if "a" in keys_pressed:     # Prüft das Vorhandensein von "a" in der Mengekeys_pressed
+        canvas.move(spaceship, -5, 0)
+
+    if "d" in keys_pressed:     # Prüft das Vorhandensein von "d" in der Mengekeys_pressed
+        canvas.move(spaceship, 5, 0)
+
+    if "w" in keys_pressed:     # ...
+        canvas.move(spaceship, 0, -5)
+
+    if "s" in keys_pressed:     # ...
+        canvas.move(spaceship, 0, 5)
+    
+    root.after(44, movement)
+
+    for i in laser_shots:
+            canvas.move(i, 0, -5)
+
+# BEWEGUNG DER LASER
+current_frame_l = 0
+
+def laser_press(event):
+    if event.keysym.lower() == "space":
+        x, y = canvas.coords(spaceship)
+        laser_shots.append(
+        canvas.create_image(x, y - 4, image=laser_frames[0])
+        )
+
+    
+
+root.bind("<KeyPress>", laser_press, add="+")
+
+
+
+
+movement()
+
+root.after(33, movement)
+
+
+# ----
+        
+
+
+
 
 
 # ---- ---- ---- ---- #
