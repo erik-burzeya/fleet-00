@@ -4,8 +4,7 @@
 # Damit kann Python grafische Anwendungen statt nur Text in der Konsole erzeugen. 
 # Python 3.14.7 documentation: https://docs.python.org/3/library/tkinter.html?utm_source=chatgpt.com 
 
-# ---- ---- ---- ---- #
-
+# region IMPORT
 
 '''Tkinter
     # "import tkinter as tk" ist spezifischer, weil direkt die Klasse tk abgerufen wird, 
@@ -13,29 +12,26 @@
 ''' 
 from tkinter import *
 from tkinter import ttk
+from tkinter import TclError
 
-# WINDOW
+# endregion
+
+# region WINDOW
+
 root = Tk() # root ist der Variablenname für das Fenster Tk()
 root.title("Space Invaders")
 root.geometry("448x480")
 
+# endregion
 
-# ---- ---- ---- ---- #
+# region CANVAS
 
-
-# CANVAS
 canvas = Canvas(root, width=448, height=480, bg="black")
 canvas.pack() # Sichtbarmachung der Zeichenfläche
 
+# endregion
 
-# ---- ---- ---- ---- #
-
-
-from tkinter import TclError
-
-
-# ---- ---- ---- ---- #
-
+# region ANIMATION
 
 # Spaceship Frames
 # GIF laden und alle Frames verkleinert speichern
@@ -60,14 +56,14 @@ def animate_s():
     root.after(100, animate_s)
 animate_s()
 
-
 # ---- ---- ---- ---- #
-
 
 # Invador Frames
 # GIF laden und alle Frames verkleinert speichern
 invador_frames = []
+
 i = 0
+
 while True:
     try:
         frame = PhotoImage(file="assets/invaders-purple-01.gif", format=f"gif -index {i}")
@@ -76,6 +72,7 @@ while True:
     except TclError as e:
         print(e)
         break
+
 invador = canvas.create_image(224, 110, image=invador_frames[0]) 
 
 # Animation Invador
@@ -87,11 +84,10 @@ def animate_i():
     canvas.itemconfig(invador, image=invador_frames[current_frame_a])
     root.after(100, animate_i)
 animate_i()
+
 invaders = []
 
-
 # ---- ---- ---- ---- #
-
 
 # Laser Frames (pink)
 laser_frames = []
@@ -108,6 +104,7 @@ while True:
 # Animation Laser
 # GIF animieren
 current_frame_l = 0
+
 # laser = canvas.create_image(224, 410, image=laser_frames[0])
 
 def animate_l():
@@ -118,8 +115,9 @@ def animate_l():
 
 animate_l()
 
+# endregion
 
-# Artillerie des Raumschiffes
+# region ARTILLERIE
 
 laser_shots = []
 keys_pressed = set()
@@ -134,9 +132,12 @@ root.bind("<KeyPress>", key_press) # Erkennt eine "Ereignisbindung"
 root.bind("<KeyRelease>", key_release) # Erkennt eine "Ereignisbindung", aber für das Loslassen einer Taste
 
 canvas.focus_set()
+# endregion
 
-# BEWEGUNG
-# BEWEGUNG DES RAUMSCHIFFES
+# region BEWEGUNG
+
+    # BEWEGUNG DES RAUMSCHIFFES
+    # region
 def movement():
     if "a" in keys_pressed:     # Prüft das Vorhandensein von "a" in der Mengekeys_pressed
         canvas.move(spaceship, -5, 0)
@@ -154,8 +155,10 @@ def movement():
 
     for i in laser_shots:
             canvas.move(i, 0, -5)
+# endregion
 
-# BEWEGUNG DER LASER
+    # BEWEGUNG DER LASER
+    # region
 current_frame_l = 0
 
 def laser_press(event):
@@ -165,32 +168,48 @@ def laser_press(event):
         canvas.create_image(x, y - 4, image=laser_frames[0])
         )
 
-    
-
 root.bind("<KeyPress>", laser_press, add="+")
-
-
-
 
 movement()
 
-root.after(33, movement)
+root.after(44, movement)
+# endregion
 
+# endregion
 
-# ----
-        
-
-
-
-
-
-# ---- ---- ---- ---- #
-
+# region MAINLOOP()
 
 mainloop()
 
+# endregion
 
-# ---- ---- ---- ---- #
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 # Kommentare
