@@ -12,11 +12,9 @@
 ## Documentation
 
 ### Setup
-The project contains a python and README file.
+The project contains a python file and README document.
 
-The first goal is a working game with **invaders** (18), **lasers** and (of course) our **spaceship**. The invaders will move from border to border and also down with every contact. The spaceship can be moved horizontally. The spaceship should be able to shoot lasers.
-
-*I am only going to build one level first.*
+The first goal is a working game with **invaders** (18 or 9), **lasers** and (of course) our **spaceship**. The invaders will move from border to border and also down with every contact. The spaceship can be moved horizontally. The spaceship should be able to shoot lasers.
 
 ### Objects
 
@@ -39,6 +37,26 @@ The three objects "starship", "invador" and "laser" recieve individual designs (
 Originally, **Space Invaders** used a `224 x 240 px` resolution. To retain its original proportions while improving visual clarity and playability, my version uses a 2x integer scaling, resulting in a `448 x 480 px` canvas.
 
 <br clear="left">
+
+<br>
+
+<!--
+
+```
+Label(
+    menu_frame, 
+    text="SPACE INVADERS", 
+    fg=Titel, 
+    font=("Consolas", 24, "bold"), 
+    bg=Hintergrund
+    ).pack(pady=85)
+Button(
+    menu_frame, 
+    text="START GAME", 
+    command=zeige_game
+    ).pack(pady=110)
+```
+--->
 
 <!--
 ### Play the game
