@@ -22,12 +22,64 @@ root = Tk() # root ist der Variablenname für das Fenster Tk()
 root.title("Space Invaders")
 root.geometry("448x480")
 
+root.configure(bg="black") # Beim Umschalten zwischen fenstern blitzt so nichts weiß auf.
+
 # endregion
+
+# region CONTAINER
+
+# region LADEN
+menu_frame = Frame(root, bg="#f6f6fe")
+game_frame = Frame(root, bg="black")
+# endregion
+
+# region WECHSELN
+def zeige_game():
+    menu_frame.pack_forget()                    # Ausblenden
+    game_frame.pack(fill="both", expand=True)   # Anzeigen
+
+def zeige_menu():
+    game_frame.pack_forget()                    # Ausblenden
+    menu_frame.pack(fill="both", expand=True)   # Anzeigen
+# endregion
+
+# region DESIGN FESTLEGEN
+Hintergrund = "#f6f6fe"
+Titel = "#262626"
+
+Blau_Hell = "#cbe5ff"
+Blau_Sekundär = "#6fb2ff"
+Grau = "#e1e1e1"
+
+# endregion
+
+# region MENÜ
+Label(
+    menu_frame, 
+    text="SPACE INVADERS", 
+    fg=Titel, 
+    font=("Consolas", 24, "bold"), 
+    bg=Hintergrund
+    ).pack(pady=85)
+Button(
+    menu_frame, 
+    text="START GAME", 
+    command=zeige_game
+    ).pack(pady=110)
+# endregion
+
+# region GAME
+canvas = Canvas(game_frame, width=448, height=480, bg="black")
+canvas.pack()
+# Button(game_frame, text="MENU", command=zeige_menu).place(x=10, y=10)
+# endregion GAME
+
+# endregion CONTAINER
 
 # region CANVAS
 
-canvas = Canvas(root, width=448, height=480, bg="black")
-canvas.pack() # Sichtbarmachung der Zeichenfläche
+# canvas = Canvas(root, width=448, height=480, bg="black")
+# canvas.pack() # Sichtbarmachung der Zeichenfläche
 
 # endregion
 
@@ -136,8 +188,7 @@ canvas.focus_set()
 
 # region BEWEGUNG
 
-    # BEWEGUNG DES RAUMSCHIFFES
-    # region
+    # region BEWEGUNG DES RAUMSCHIFFES
 def movement():
     if "a" in keys_pressed:     # Prüft das Vorhandensein von "a" in der Mengekeys_pressed
         canvas.move(spaceship, -5, 0)
@@ -157,8 +208,7 @@ def movement():
             canvas.move(i, 0, -5)
 # endregion
 
-    # BEWEGUNG DER LASER
-    # region
+    # region BEWEGUNG DER LASER
 current_frame_l = 0
 
 def laser_press(event):
@@ -170,8 +220,6 @@ def laser_press(event):
 
 root.bind("<KeyPress>", laser_press, add="+")
 
-movement()
-
 root.after(44, movement)
 # endregion
 
@@ -179,47 +227,22 @@ root.after(44, movement)
 
 # region MAINLOOP()
 
+zeige_menu()
 mainloop()
 
 # endregion
 
+# region Kommentare
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# Kommentare
-
+# ---- ---- ---- ---- # # ---- ---- ---- ---- # # ---- ---- ---- ---- #
+ 
 '''
 invader_img = PhotoImage(file="assets/invaders-purple-01.gif")
 invader_img = invader_img.subsample(6, 6)
 '''
 
 ''' Dokumentation -- Hinweise
+
 move(tagOrId, xAmount, yAmount, /)
 Move each of the items given by tagOrId in the canvas coordinate space by adding xAmount to every x-coordinate and yAmount to every y-coordinate of the item.
 
@@ -236,18 +259,6 @@ Delete each of the items given by the tagOrIds arguments.
 
 '''
 
-
-
-
-
-
-
-
-
-
-
-
-
 # Interessante Farben: 
 # - #fcfaf2
 # -
@@ -259,3 +270,8 @@ def update_stats():
 update_stats()
 root.after(1000, update_stats)
 '''
+
+# ---- ---- ---- ---- # # ---- ---- ---- ---- # # ---- ---- ---- ---- #
+
+
+# endregion
