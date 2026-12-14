@@ -1,5 +1,5 @@
 <h1>
-  <img src="assets/circle_1.png" width="40" alt="Invader" style="vertical-align: -10px;">
+  <img src="assets/circle_1.png" width="37" alt="Invader" style="vertical-align: -10px;">
   fleet-00
 </h1>
 
