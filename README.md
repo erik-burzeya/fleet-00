@@ -1,34 +1,76 @@
-<h1>
-  <img src="assets/circle_1.png" width="40" alt="Invader" style="vertical-align: -10px;">
+<h1 align="center">
+  <img src="assets/circle_1.png" width="36" alt="Invader">
   fleet-00
 </h1>
 
-> `fleet-00` is my first ever arcade game with python. It is my version of the game "**Space Invaders**" by **Tomohiro Nishikado** from *1978*. It is a learning project. Below, I will document the development and learning process. 
+<p align="center">
+  A personal reinterpretation of <i>Space Invaders</i> (1978), built with Python.
+</p>
 
-<!--*Click here to [play](#play-the-game) the game.*--->
+<p align="center">
+  <a href="./docs/DEVELOPMENT.md">Development Documentation →</a>
+</p>
 
+> Curious about how the game is designed and developed? Explore the [development documentation](docs/DEVELOPMENT.md) for brainstorming, class modeling, technical concepts and development notes.
 
+## About
 
-## Documentation
+`fleet-00` is my first ever arcade game with python. It is my version of the game **Space Invaders** by **Tomohiro Nishikado** from *1978*. It is a learning project. The project combines my interest in programming and game design
 
-### Setup
-The project contains a python file and README document.
+## Planned Gameplay
+
+The initial goal is to create a functional arcade shooter featuring:
 
 The first goal is a working game with **invaders** (18 or 9), **lasers** and (of course) our **spaceship**. The invaders will move from border to border and also down with every contact. The spaceship can be moved horizontally. The spaceship should be able to shoot lasers.
 
-### Objects
+### Technical Stack
+The game is written in **Python** and  uses Tkinter for the GUI.
 
-The three objects "starship", "invador" and "laser" recieve individual designs (.giv) in a simple pixel style. 
+## Getting Started
+
+**Requirements:** Python 3
+
+Run the game from the project directory:
+
+```bash
+python fleet-00.py
+```
+
+## Game Characters
+
+The current three objects "starship", "invador" and "laser" recieve individual designs (.giv) in a simple pixel style. 
 
 *These are the participants of our game:*
 
-<img src="assets/invaders-purple-01.gif" width="40" alt="Invader" style="vertical-align: -10px;"> (Pixie)
+<p align="center">
+  <img src="assets/invaders-purple-01.gif" width="64" alt="Pixie">
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="assets/starship-v1-01.gif" width="100" alt="Styrri">
+</p>
 
-<img src="assets/starship-v1-01.gif" width="40" alt="Invader" style="vertical-align: -10px;"> (Styrri)
-
-<br>
+<p align="center">
+  <sub>Pixie — Invader &nbsp;·&nbsp; Styrri — Player Ship</sub>
+</p>
 
 *More participants are expected shortly.*
+
+## Inspiration
+
+Inspired by *Space Invaders*, developed by **Tomohiro Nishikado** and released by Taito in **1978**.
+
+
+
+<!--
+---
+---
+---
+---
+---
+---
+---
+---
+---
+---
 
 ### Window
 
@@ -40,7 +82,7 @@ Originally, **Space Invaders** used a `224 x 240 px` resolution. To retain its o
 
 <br>
 
-<!--
+
 
 ```
 Label(
@@ -65,3 +107,4 @@ Button(
 2. Install Python 3 if not already installed
 3. Run `flee.py`
 --->
+

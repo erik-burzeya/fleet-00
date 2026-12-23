@@ -61,20 +61,23 @@ Label(
     font=("Consolas", 24, "bold"), 
     bg=Hintergrund
     ).pack(pady=85)
+
 Button(
-    menu_frame, 
+    menu_frame,   
     text="START GAME", 
     command=zeige_game
     ).pack(pady=110)
+
 # endregion
 
 # region GAME
 canvas = Canvas(game_frame, width=448, height=480, bg="black")
 canvas.pack()
 # Button(game_frame, text="MENU", command=zeige_menu).place(x=10, y=10)
-# endregion GAME
 
 # endregion CONTAINER
+
+
 
 # region CANVAS
 
