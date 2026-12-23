@@ -1,10 +1,10 @@
 <br>
 
-
-<br>
+<p align="center">
+  <img src="assets/circle_1.png" width="46" alt="Invader">
+</p>
 
 <h1 align="center">
-  <img src="assets/circle_1.png" width="36" alt="Invader">
   fleet-00
 </h1>
 
@@ -19,6 +19,7 @@
 <br>
 
 > Curious about how the game is designed and developed? Explore the [development documentation](docs/DEVELOPMENT.md) for brainstorming, class modeling, technical concepts and development notes.
+<br>
 
 ## About
 
