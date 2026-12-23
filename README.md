@@ -1,8 +1,5 @@
 <br>
 
-<br>
-
-<br>
 
 <br>
 
@@ -18,8 +15,6 @@
 <p align="center">
   <a href="./docs/README.md">Development Documentation →</a>
 </p>
-
-<br>
 
 <br>
 
