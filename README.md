@@ -125,3 +125,13 @@ Button(
 3. Run `flee.py`
 --->
 
+## Copyright & Usage
+
+Copyright © 2026 Erik J. Burzeya. All rights reserved.
+
+This repository is publicly available for viewing and educational reference.
+
+No license is granted for copying, modifying, distributing, or commercially using this project's source code or assets outside the permissions provided by GitHub's Terms of Service.
+
+All rights remain with the respective copyright holders.
+
