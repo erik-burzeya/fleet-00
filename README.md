@@ -1,3 +1,11 @@
+<br>
+
+<br>
+
+<br>
+
+<br>
+
 <h1 align="center">
   <img src="assets/circle_1.png" width="36" alt="Invader">
   fleet-00
@@ -10,6 +18,10 @@
 <p align="center">
   <a href="./docs/README.md">Development Documentation →</a>
 </p>
+
+<br>
+
+<br>
 
 > Curious about how the game is designed and developed? Explore the [development documentation](docs/DEVELOPMENT.md) for brainstorming, class modeling, technical concepts and development notes.
 
