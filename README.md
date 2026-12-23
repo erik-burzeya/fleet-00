@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-  <a href="./docs/README.md">Development Documentation →</a>
+  <a href="./documentation/DEVELOPMENT.md">Development Documentation →</a>
 </p>
 
 <br>
 
-> Curious about how the game is designed and developed? Explore the [development documentation](docs/DEVELOPMENT.md) for brainstorming, class modeling, technical concepts and development notes.
+> Curious about how the game is designed and developed? Explore the [development documentation](documentation/DEVELOPMENT.md) for brainstorming, class modeling, technical concepts and development notes.
 <br>
 
 ## About
