@@ -50,15 +50,24 @@ The current three objects "starship", "invador" and "laser" recieve individual d
 
 *These are the participants of our game:*
 
-<p align="center">
-  <img src="assets/invaders-purple-01.gif" width="64" alt="Pixie">
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="assets/starship-v1-01.gif" width="100" alt="Styrri">
-</p>
-
-<p align="center">
-  <sub>Pixie — Invader &nbsp;·&nbsp; Styrri — Player Ship</sub>
-</p>
+<table align="center" style="border: none;">
+  <tr>
+    <td align="center" style="border: none;">
+      <img src="assets/invaders-purple-01.gif" width="64" alt="Pixie">
+    </td>
+    <td align="center" style="border: none;">
+      <img src="assets/starship-v1-01.gif" width="100" alt="Styrri">
+    </td>
+  </tr>
+  <tr>
+    <td align="center" style="border: none;">
+      <sub>Pixie — Invader</sub>
+    </td>
+    <td align="center" style="border: none;">
+      <sub>Styrri — Ship</sub>
+    </td>
+  </tr>
+</table>
 
 *More participants are expected shortly.*
 
